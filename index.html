@@ -1,18 +1,113 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoonLight Puzzles</title>
-<style>body{font-family:system-ui,"Malgun Gothic",sans-serif;max-width:720px;margin:0 auto;padding:40px 16px;line-height:1.7;color:#1A2233;background:#fff;text-align:center}img{width:120px;height:120px;border-radius:26px}h1{font-size:26px;margin:16px 0 4px}h2{font-size:20px;margin-top:36px}p{margin:6px 0}a{color:#2B55D6}.sub{color:#556}</style>
+<title>스도쿠 아하! · Sudoku Aha! — SoonLight Puzzles</title>
+<meta name="description" content="광고 없이, 막힌 칸이 왜 그 숫자인지 한 단계씩 알려주는 스도쿠. An ad-free Sudoku that shows WHY, step by step.">
+<style>
+  :root { --blue: #2F5BD8; --ink: #1A2233; --sub: #5A6478; --bg: #F6F4EF; --card: #FFFDF9; }
+  * { box-sizing: border-box; }
+  img { max-width: 100%; }
+  .shots > *, .battle .row > * { min-width: 0; }
+  body { margin: 0; font-family: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+  header { background: linear-gradient(#3A68F0, #1C3AA6); color: #fff; text-align: center; padding: 48px 18px 56px; }
+  header img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  header h1 { font-size: 34px; margin: 18px 0 4px; }
+  header p { margin: 4px 0; color: #DCE6FF; font-size: 18px; }
+  .chips { margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .chip { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 4px 14px; font-size: 15px; }
+  .lang { position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; }
+  .lang button { font: inherit; font-size: 14px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 999px; padding: 2px 12px; cursor: pointer; }
+  .lang button.on { background: #fff; color: var(--blue); }
+  h2 { text-align: center; font-size: 26px; margin: 56px 0 6px; }
+  .lead { text-align: center; color: var(--sub); margin: 0 0 24px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .shots img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 8px 24px rgba(20,30,80,.18); display: block; }
+  .battle { background: var(--card); border-radius: 24px; padding: 8px 22px 28px; margin-top: 56px; box-shadow: 0 6px 24px rgba(20,30,80,.08); }
+  .battle .row { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 18px; align-items: center; }
+  .battle img { width: 100%; border-radius: 18px; box-shadow: 0 8px 24px rgba(20,30,80,.18); display: block; }
+  .soon { display: inline-block; background: #FFE9C7; color: #8A4B00; border-radius: 999px; padding: 2px 12px; font-size: 14px; font-weight: 700; vertical-align: middle; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  footer { text-align: center; color: var(--sub); padding: 48px 18px 40px; font-size: 15px; }
+  [data-l="en"] { display: none; }
+  body.en [data-l="ko"] { display: none; }
+  body.en [data-l="en"] { display: revert; }
+  @media (max-width: 760px) {
+    .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .battle .row { grid-template-columns: 1fr 1fr; }
+    .battle .txt { grid-column: 1 / -1; }
+    header h1 { font-size: 28px; }
+  }
+</style>
 </head>
 <body>
-<img src="icon-512.png" alt="Sudoku Aha! icon">
-<h1>SoonLight Puzzles</h1>
-<p class="sub">깨닫는 순간 불이 켜지는 퍼즐 · Puzzles that light up the "aha!" moment</p>
+<header style="position:relative">
+  <div class="lang"><button type="button" id="bKo">한국어</button><button type="button" id="bEn">English</button></div>
+  <img src="icon-512.png" alt="Sudoku Aha! icon">
+  <h1><span data-l="ko">스도쿠 아하!</span><span data-l="en">Sudoku Aha!</span></h1>
+  <p data-l="ko">막히면 답 대신 '왜 그 숫자인지' 알려주는 스도쿠</p>
+  <p data-l="en">The Sudoku that shows you WHY, not just the answer</p>
+  <div class="chips" data-l="ko"><span class="chip">광고 없음</span><span class="chip">인터넷 없이 플레이</span><span class="chip">개인정보 수집 없음</span><span class="chip">19가지 풀이 기술</span></div>
+  <div class="chips" data-l="en"><span class="chip">No ads</span><span class="chip">Plays offline</span><span class="chip">No personal data</span><span class="chip">19 techniques</span></div>
+</header>
 
-<h2>스도쿠 아하! · Sudoku Aha!</h2>
-<p>광고 없이, 단계별 힌트로 풀이 기술을 배우는 스도쿠</p>
-<p>An ad-free Sudoku that teaches solving techniques with step-by-step hints</p>
+<main class="wrap">
+  <h2><span data-l="ko">이런 게임이에요</span><span data-l="en">What's inside</span></h2>
+  <p class="lead"><span data-l="ko">힌트로 배우고, 학습으로 익히고, 실전으로 확인해요.</span><span data-l="en">Learn from hints, practise in lessons, prove it in real puzzles.</span></p>
+  <div class="shots">
+    <img data-s="1_hint" alt="">
+    <img data-s="2_lesson" alt="">
+    <img data-s="4_learn" alt="">
+    <img data-s="3_play" alt="">
+    <img data-s="5_daily" alt="">
+    <img data-s="6_diff" alt="">
+  </div>
 
-<p style="margin-top:36px"><a href="privacy.html">개인정보처리방침 · Privacy Policy</a></p>
+  <section class="battle">
+    <h2><span data-l="ko">⚔️ 와이파이 대결</span><span data-l="en">⚔️ Wi-Fi Battle</span> <span class="soon"><span data-l="ko">업데이트로 곧 추가</span><span data-l="en">Coming in an update</span></span></h2>
+    <p class="lead"><span data-l="ko">같은 와이파이에 있는 가족·친구와 같은 문제를 동시에 풀어요.</span><span data-l="en">Solve the same puzzle at the same time with family and friends on the same Wi-Fi.</span></p>
+    <div class="row">
+      <img data-s="7_battle" alt="">
+      <img data-s="8_battlewin" alt="">
+      <div class="txt">
+        <ul data-l="ko">
+          <li><b>1등 찾기</b>: 가장 먼저 다 푼 사람이 1등! 완성하는 순간 모두의 화면에 알려 줘요.</li>
+          <li><b>꼴등 찾기</b>: 마지막까지 못 푼 한 사람이 꼴등.</li>
+          <li>최대 8명, 3초 카운트다운 뒤 같은 문제가 동시에 열려요.</li>
+          <li>제한 시간이 끝나면 맞은 칸 +1, 틀린 칸 −1 점수로 순위를 정해요.</li>
+          <li>휴대폰과 PC가 같은 와이파이면 함께 할 수 있어요. 바깥 서버를 거치지 않아요.</li>
+        </ul>
+        <ul data-l="en">
+          <li><b>Find the first</b>: whoever finishes first wins — everyone sees it the moment it happens.</li>
+          <li><b>Find the last</b>: the one player who can't finish is last.</li>
+          <li>Up to 8 players. After a 3-second countdown, the same puzzle opens for everyone.</li>
+          <li>With a time limit, unfinished players are ranked by score (correct +1, wrong −1).</li>
+          <li>Phones and PCs on the same Wi-Fi can play together. No outside server involved.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>SoonLight Puzzles</b> · <span data-l="ko">깨닫는 순간 불이 켜지는 퍼즐</span><span data-l="en">Puzzles that light up the "aha!" moment</span></p>
+  <p><a href="privacy.html"><span data-l="ko">개인정보처리방침</span><span data-l="en">Privacy Policy</span></a></p>
+</footer>
+
+<script>
+  // 언어: 처음엔 브라우저 언어(한국어가 아니면 영어), 버튼으로 바꿈
+  function setLang(l) {
+    document.body.classList.toggle("en", l === "en");
+    document.documentElement.lang = l;
+    document.getElementById("bKo").classList.toggle("on", l === "ko");
+    document.getElementById("bEn").classList.toggle("on", l === "en");
+    document.querySelectorAll("img[data-s]").forEach(function (im) { im.src = "img/" + im.dataset.s + "_" + l + ".jpg"; im.loading = "lazy"; });
+  }
+  document.getElementById("bKo").onclick = function () { setLang("ko"); };
+  document.getElementById("bEn").onclick = function () { setLang("en"); };
+  setLang(/^ko/i.test(navigator.language || "") ? "ko" : "en");
+</script>
 </body>
 </html>
